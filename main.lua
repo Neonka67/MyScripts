@@ -2,12 +2,11 @@
 	Visual by:Neonkaaa
 	АДАПТАЦИЯ ДЛЯ VELOCITY (ЭКСПЛОЙТ)
 	- Горизонтальный черно-желтый GUI
-	- Колор-пикер (спектр + насыщенность + яркость) для Чамсов и Трейсов
-	- Регулировка насыщенности цветов на карте во вкладке "Мир и шейдеры"
-	- Толстые трейсы + плотные частицы от них
+	- Колор-пикер (спектр + насыщенность + яркость)
 	- Все пресеты досок работают через материалы Roblox по принципу Магмы
 	- Выбор 1 игрока для чамсов + кнопка "Обновить список"
-	- NEW: красивые небеса с облаками (Мечта, Рай, Рассвет, Сумерки, Звёзды, Вата, Гроза)
+	- Красивые небеса с облаками
+	- ОПТИМИЗАЦИЯ: оригиналы в атрибутах, инкрементальный refresh, батч, Heartbeat, LOD
 ]]
 
 local Config = {
@@ -34,113 +33,20 @@ local Config = {
 
 	Studs = {
 		Default = "CrackedLava",
-		Order = {
-			"CrackedLava",
-			"EyeRed",
-			"PurpleLightning",
-			"NeonWaves",
-			"CosmicNebula",
-			"Glass",
-			"Voiltt",
-			"Kall",
-			"Fif",
-			"Hap",
-		},
+		Order = { "CrackedLava", "EyeRed", "PurpleLightning", "NeonWaves", "CosmicNebula", "Glass", "Voiltt", "Kall", "Fif", "Hap" },
 		Presets = {
-			CrackedLava = {
-				Label = "Магма",
-				Material = Enum.Material.CrackedLava,
-				Color = Color3.fromRGB(255, 140, 25),
-				Reflectance = 0.08,
-				Glow = true,
-			},
-			EyeRed = {
-				Label = "Глаз",
-				Material = Enum.Material.Glass,
-				Color = Color3.fromRGB(225, 30, 50),
-				Reflectance = 0.35,
-				Glow = false,
-			},
-			PurpleLightning = {
-				Label = "Молния",
-				Material = Enum.Material.Neon,
-				Color = Color3.fromRGB(255, 205, 35),
-				Reflectance = 0.1,
-				Glow = true,
-			},
-			NeonWaves = {
-				Label = "Волны",
-				Material = Enum.Material.ForceField,
-				Color = Color3.fromRGB(255, 225, 90),
-				Reflectance = 0.25,
-				Glow = true,
-			},
-			Glass = {
-				Label = "Glass",
-				Material = Enum.Material.SmoothPlastic,
-				Color = Color3.fromRGB(255, 255, 255),
-				Reflectance = 0,
-				Glow = false,
-				TextureId = "rbxassetid://71667876202507",
-				StudsPerTile = 4,   -- размер одной "плитки" текстуры в студах
-				UseDecal = false,   -- true = растянуть картинку на всю грань (Decal), false = повторять плиткой (Texture)
-			},
-			Voiltt = {
-				Label = "Voiltt",
-				Material = Enum.Material.SmoothPlastic,
-				Color = Color3.fromRGB(255, 255, 255),
-				Reflectance = 0,
-				Glow = false,
-				TextureId = "rbxassetid://123938785192320",
-				StudsPerTile = 4,
-				UseDecal = false,
-			},
-			Kall = {
-				Label = "Kall",
-				Material = Enum.Material.SmoothPlastic,
-				Color = Color3.fromRGB(255, 255, 255),
-				Reflectance = 0,
-				Glow = false,
-				TextureId = "rbxassetid://130059509715170",
-				StudsPerTile = 4,
-				UseDecal = false,
-			},
-			Fif = {
-				Label = "Fif",
-				Material = Enum.Material.SmoothPlastic,
-				Color = Color3.fromRGB(255, 255, 255),
-				Reflectance = 0,
-				Glow = false,
-				TextureId = "rbxassetid://78029939428552",
-				StudsPerTile = 4,
-				UseDecal = false,
-			},
-			Hap = {
-				Label = "Hap",
-				Material = Enum.Material.SmoothPlastic,
-				Color = Color3.fromRGB(255, 255, 255),
-				Reflectance = 0,
-				Glow = false,
-				TextureId = "rbxassetid://111616177374694",
-				StudsPerTile = 4,
-				UseDecal = false,
-			},
-			CosmicNebula = {
-				Label = "Космос",
-				Material = Enum.Material.Metal,
-				Color = Color3.fromRGB(36, 30, 18),
-				Reflectance = 0.35,
-				Glow = true,
-			},
+			CrackedLava = { Label = "Магма", Material = Enum.Material.CrackedLava, Color = Color3.fromRGB(255, 140, 25), Reflectance = 0.08, Glow = true },
+			EyeRed = { Label = "Глаз", Material = Enum.Material.Glass, Color = Color3.fromRGB(225, 30, 50), Reflectance = 0.35, Glow = false },
+			PurpleLightning = { Label = "Молния", Material = Enum.Material.Neon, Color = Color3.fromRGB(255, 205, 35), Reflectance = 0.1, Glow = true },
+			NeonWaves = { Label = "Волны", Material = Enum.Material.ForceField, Color = Color3.fromRGB(255, 225, 90), Reflectance = 0.25, Glow = true },
+			Glass = { Label = "Glass", Material = Enum.Material.SmoothPlastic, Color = Color3.fromRGB(255, 255, 255), Reflectance = 0, Glow = false, TextureId = "rbxassetid://71667876202507", StudsPerTile = 4, UseDecal = false },
+			Voiltt = { Label = "Voiltt", Material = Enum.Material.SmoothPlastic, Color = Color3.fromRGB(255, 255, 255), Reflectance = 0, Glow = false, TextureId = "rbxassetid://123938785192320", StudsPerTile = 4, UseDecal = false },
+			Kall = { Label = "Kall", Material = Enum.Material.SmoothPlastic, Color = Color3.fromRGB(255, 255, 255), Reflectance = 0, Glow = false, TextureId = "rbxassetid://130059509715170", StudsPerTile = 4, UseDecal = false },
+			Fif = { Label = "Fif", Material = Enum.Material.SmoothPlastic, Color = Color3.fromRGB(255, 255, 255), Reflectance = 0, Glow = false, TextureId = "rbxassetid://78029939428552", StudsPerTile = 4, UseDecal = false },
+			Hap = { Label = "Hap", Material = Enum.Material.SmoothPlastic, Color = Color3.fromRGB(255, 255, 255), Reflectance = 0, Glow = false, TextureId = "rbxassetid://111616177374694", StudsPerTile = 4, UseDecal = false },
+			CosmicNebula = { Label = "Космос", Material = Enum.Material.Metal, Color = Color3.fromRGB(36, 30, 18), Reflectance = 0.35, Glow = true },
 		},
-		Boards = {
-			Enabled = true,
-			Names = { "PalletLightBrown" },
-			UseShape = false,
-			MinAspect = 2.5,
-			MaxLength = 40,
-			OnlyUnanchored = false,
-		},
+		Boards = { Enabled = true, Names = { "PalletLightBrown" }, UseShape = false, MinAspect = 2.5, MaxLength = 40, OnlyUnanchored = false },
 		Glow = { Enabled = true, Intensity = 0.32, Size = 20, Threshold = 0.9 },
 	},
 
@@ -297,18 +203,12 @@ local Config = {
 		EndTransparency = 1,
 		LightEmission = 0.95,
 		Color = Color3.fromRGB(255, 210, 45),
-		Gradient = {
-			{ 0, Color3.fromRGB(255, 215, 45) },
-			{ 0.38, Color3.fromRGB(255, 165, 35) },
-			{ 0.75, Color3.fromRGB(235, 115, 145) },
-			{ 1, Color3.fromRGB(185, 140, 255) },
-		},
 		SparkleColor = Color3.fromRGB(255, 225, 110),
 		SparklesEnabled = true,
 		MinSpeed = 2,
-		MaxDistance = 400,
-		MaxPallets = 120,
-		UpdateInterval = 0.04,
+		MaxDistance = 350,
+		MaxPallets = 80,
+		UpdateInterval = 0.08,
 	},
 
 	Chams = { FillColor = Color3.fromRGB(255, 200, 30), OutlineColor = Color3.fromRGB(255, 235, 120), FillTransparency = 0.52, OutlineTransparency = 0, IncludeLocalPlayer = false },
@@ -384,9 +284,61 @@ local function isBoardPart(part)
 end
 
 ----------------------------------------------------------------------
--- MapFx
+-- MapFx (оптимизированный)
 ----------------------------------------------------------------------
-local MapFx = { paint = false, wet = false, orig = setmetatable({}, { __mode = "k" }), conn = nil, gen = 0, activePreset = nil, wetCfg = nil }
+local MapFx = {
+	paint = false, wet = false,
+	lastWet = nil, lastPaint = nil,
+	gen = 0, activePreset = nil, wetCfg = nil,
+	modified = setmetatable({}, { __mode = "k" }),
+	pending = {}, pendingScheduled = false,
+	conn = nil,
+}
+
+local HAS_ATTRS = pcall(function()
+	local t = Instance.new("Part")
+	t:SetAttribute("__probe", 1)
+	assert(t:GetAttribute("__probe") == 1)
+	t:SetAttribute("__probe", nil)
+	t:Destroy()
+end)
+local FALLBACK_ORIG = setmetatable({}, { __mode = "k" })
+
+local function storeOriginal(part)
+	if HAS_ATTRS then
+		if part:GetAttribute("VFX_OM") ~= nil then return end
+		pcall(function()
+			part:SetAttribute("VFX_OM", part.Material.Name)
+			part:SetAttribute("VFX_OR", part.Reflectance)
+			part:SetAttribute("VFX_OC", part.Color)
+		end)
+	else
+		if FALLBACK_ORIG[part] then return end
+		FALLBACK_ORIG[part] = { Material = part.Material, Reflectance = part.Reflectance, Color = part.Color }
+	end
+end
+local function clearOriginal(part)
+	if HAS_ATTRS then
+		pcall(function()
+			part:SetAttribute("VFX_OM", nil)
+			part:SetAttribute("VFX_OR", nil)
+			part:SetAttribute("VFX_OC", nil)
+		end)
+	else
+		FALLBACK_ORIG[part] = nil
+	end
+end
+local function getOriginal(part)
+	if HAS_ATTRS then
+		local name = part:GetAttribute("VFX_OM")
+		if not name then return nil end
+		local mat = Enum.Material.Plastic
+		pcall(function() mat = Enum.Material[name] or Enum.Material.Plastic end)
+		return { Material = mat, Reflectance = part:GetAttribute("VFX_OR") or 0, Color = part:GetAttribute("VFX_OC") or part.Color }
+	end
+	return FALLBACK_ORIG[part]
+end
+
 local function isMapPart(part)
 	if not part:IsA("BasePart") or part:IsA("Terrain") then return false end
 	if part.Transparency >= 0.95 then return false end
@@ -400,85 +352,144 @@ local function clearTextures(part)
 	while t do t:Destroy(); t = part:FindFirstChild("VFX_StudsTextures") end
 end
 
-function MapFx.applyPart(part)
-	if not part.Parent or not isMapPart(part) then return end
+local function applyTexture(part, p)
+	if not p or not p.TextureId then clearTextures(part); return end
+	local existing = part:FindFirstChild("VFX_StudsTextures")
+	if existing then
+		local ok, same = pcall(function()
+			local isDecal = existing:IsA("Decal")
+			if (p.UseDecal and true or false) ~= isDecal then return false end
+			return existing.Texture == p.TextureId
+		end)
+		if ok and same then return end
+	end
 	clearTextures(part)
-
-	local o = MapFx.orig[part]
-	local wantPaint = MapFx.paint and isBoardPart(part)
-
-	if MapFx.wet or wantPaint then
-		if not o then
-			o = { Material = part.Material, Reflectance = part.Reflectance, Color = part.Color }
-			MapFx.orig[part] = o
-		end
-		local mat, refl, col = o.Material, o.Reflectance, o.Color
-
-		if wantPaint and MapFx.activePreset then
-			local p = MapFx.activePreset
-			if p.Material then mat = p.Material end
-			if p.Color then col = p.Color end
-			if p.Reflectance then refl = p.Reflectance end
-		end
-
-		if MapFx.wet and MapFx.wetCfg then
-			local r = MapFx.wetCfg
-			refl = math.max(refl, r.Reflectance or 0)
-			col = col:Lerp(Color3.new(0,0,0), 1 - (r.Darken or 1))
-			if r.ChangeMaterials and r.MaterialMap then mat = r.MaterialMap[mat] or mat end
-		end
-
-		if part.Material ~= mat then part.Material = mat end
-		if part.Reflectance ~= refl then part.Reflectance = refl end
-		if part.Color ~= col then part.Color = col end
-
-		if wantPaint and MapFx.activePreset and MapFx.activePreset.TextureId then
-			local p = MapFx.activePreset
-			for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
-				local ok = pcall(function()
-					if p.UseDecal then
-						local d = Instance.new("Decal")
-						d.Name = "VFX_StudsTextures"; d.Texture = p.TextureId; d.Face = face; d.Parent = part
-					else
-						local t = Instance.new("Texture")
-						t.Name = "VFX_StudsTextures"; t.Texture = p.TextureId; t.Face = face
-						t.StudsPerTileU = p.StudsPerTile or 4; t.StudsPerTileV = p.StudsPerTile or 4
-						t.Parent = part
-					end
-				end)
-				if not ok then break end
+	for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+		local ok = pcall(function()
+			if p.UseDecal then
+				local d = Instance.new("Decal")
+				d.Name = "VFX_StudsTextures"; d.Texture = p.TextureId; d.Face = face; d.Parent = part
+			else
+				local t = Instance.new("Texture")
+				t.Name = "VFX_StudsTextures"; t.Texture = p.TextureId; t.Face = face
+				t.StudsPerTileU = p.StudsPerTile or 4
+				t.StudsPerTileV = p.StudsPerTile or 4
+				t.Parent = part
 			end
+		end)
+		if not ok then break end
+	end
+end
+
+function MapFx.applyPart(part)
+	if not part or not part.Parent then MapFx.modified[part] = nil; return end
+	if not isMapPart(part) then return end
+
+	local wantPaint = MapFx.paint and isBoardPart(part)
+	local need = MapFx.wet or wantPaint
+
+	if not need then
+		if MapFx.modified[part] then
+			local o = getOriginal(part)
+			if o then
+				pcall(function()
+					part.Material = o.Material
+					part.Reflectance = o.Reflectance
+					part.Color = o.Color
+				end)
+				clearOriginal(part)
+			end
+			clearTextures(part)
+			MapFx.modified[part] = nil
 		end
-	elseif o then
-		part.Material, part.Reflectance, part.Color = o.Material, o.Reflectance, o.Color
-		MapFx.orig[part] = nil
+		return
+	end
+
+	storeOriginal(part)
+	MapFx.modified[part] = true
+
+	local o = getOriginal(part)
+	if not o then return end
+	local mat, refl, col = o.Material, o.Reflectance, o.Color
+
+	if wantPaint and MapFx.activePreset then
+		local p = MapFx.activePreset
+		if p.Material then mat = p.Material end
+		if p.Color then col = p.Color end
+		if p.Reflectance then refl = p.Reflectance end
+	end
+	if MapFx.wet and MapFx.wetCfg then
+		local r = MapFx.wetCfg
+		refl = math.max(refl, r.Reflectance or 0)
+		col = col:Lerp(Color3.new(0,0,0), 1 - (r.Darken or 1))
+		if r.ChangeMaterials and r.MaterialMap then mat = r.MaterialMap[mat] or mat end
+	end
+
+	if part.Material ~= mat then part.Material = mat end
+	if part.Reflectance ~= refl then part.Reflectance = refl end
+	if part.Color ~= col then part.Color = col end
+
+	if wantPaint and MapFx.activePreset and MapFx.activePreset.TextureId then
+		applyTexture(part, MapFx.activePreset)
+	else
+		clearTextures(part)
+	end
+end
+
+local function flushPending()
+	MapFx.pendingScheduled = false
+	local q = MapFx.pending; MapFx.pending = {}
+	for part in pairs(q) do
+		if part.Parent then pcall(MapFx.applyPart, part) end
+	end
+end
+local function queuePart(part)
+	MapFx.pending[part] = true
+	if not MapFx.pendingScheduled then
+		MapFx.pendingScheduled = true
+		task.delay(0.1, flushPending)
 	end
 end
 
 function MapFx.refresh()
 	local need = MapFx.wet or MapFx.paint
+	local wasWet, wasPaint = MapFx.lastWet, MapFx.lastPaint
+	local addingWet   = MapFx.wet   and not wasWet
+	local addingPaint = MapFx.paint and not wasPaint
+	local needFullScan = addingWet or addingPaint or (wasWet == nil and wasPaint == nil)
+
+	MapFx.lastWet = MapFx.wet
+	MapFx.lastPaint = MapFx.paint
+
 	if need and not MapFx.conn then
-		MapFx.conn = Workspace.DescendantAdded:Connect(function(d) if d:IsA("BasePart") then task.defer(MapFx.applyPart, d) end end)
+		MapFx.conn = Workspace.DescendantAdded:Connect(function(d)
+			if d:IsA("BasePart") then queuePart(d) end
+		end)
 	elseif not need and MapFx.conn then
 		MapFx.conn:Disconnect(); MapFx.conn = nil
 	end
+
 	MapFx.gen += 1
 	local gen = MapFx.gen
-	if need then
+
+	if not need then
+		for part in pairs(MapFx.modified) do
+			if part.Parent then pcall(MapFx.applyPart, part) end
+			MapFx.modified[part] = nil
+		end
+	elseif needFullScan then
 		scanWorkspace(MapFx.applyPart, function() return gen ~= MapFx.gen end)
 	else
-		for part, o in pairs(MapFx.orig) do
-			if part.Parent then
-				clearTextures(part)
-				part.Material, part.Reflectance, part.Color = o.Material, o.Reflectance, o.Color
-			end
-			MapFx.orig[part] = nil
+		for part in pairs(MapFx.modified) do
+			if gen ~= MapFx.gen then break end
+			if part.Parent then pcall(MapFx.applyPart, part)
+			else MapFx.modified[part] = nil end
 		end
 	end
 end
 
 ----------------------------------------------------------------------
--- Studs Module
+-- Studs
 ----------------------------------------------------------------------
 local Studs = { enabled = false, preset = Config.Studs.Default, bloom = nil }
 if not Config.Studs.Presets[Studs.preset] then Studs.preset = Config.Studs.Order[1] end
@@ -525,7 +536,7 @@ function Studs.Enable() if Studs.enabled then return end; Studs.enabled = true; 
 function Studs.Disable() if not Studs.enabled then return end; Studs.enabled = false; MapFx.paint = false; MapFx.activePreset = nil; syncStudsBloom(nil); MapFx.refresh() end
 
 ----------------------------------------------------------------------
--- World, Shaders, Map Saturation, FOV, Trails, Chams, AntiLag Modules
+-- World / Shaders / MapSat / FOV / Zoom
 ----------------------------------------------------------------------
 local LIGHT_PROPS = { "Brightness", "ClockTime", "Ambient", "OutdoorAmbient", "EnvironmentDiffuseScale", "EnvironmentSpecularScale", "ExposureCompensation", "FogEnd" }
 local ATMO_PROPS = { "Density", "Offset", "Color", "Decay", "Glare", "Haze" }
@@ -545,35 +556,18 @@ local function syncMapSaturation()
 	local worldSat = (World.enabled and Config.World.Presets[World.preset] and Config.World.Presets[World.preset].ColorCorrection and Config.World.Presets[World.preset].ColorCorrection.Saturation) or 0
 	local shaderSat = (Shaders.enabled and Config.Shaders.Presets[Shaders.preset] and Config.Shaders.Presets[Shaders.preset].ColorCorrection and Config.Shaders.Presets[Shaders.preset].ColorCorrection.Saturation) or 0
 
-	if World.enabled and World.cache and World.cache.cc then
-		World.cache.cc.Saturation = math.clamp(worldSat + delta, -1, 2)
-	end
-	if Shaders.enabled and Shaders.cc then
-		Shaders.cc.Saturation = math.clamp(shaderSat + delta, -1, 2)
-	end
+	if World.enabled and World.cache and World.cache.cc then World.cache.cc.Saturation = math.clamp(worldSat + delta, -1, 2) end
+	if Shaders.enabled and Shaders.cc then Shaders.cc.Saturation = math.clamp(shaderSat + delta, -1, 2) end
 
 	local needStandalone = (math.abs(delta) > 0.001) and not (World.enabled or Shaders.enabled)
 	if needStandalone then
-		if not MapSat.cc then
-			MapSat.cc = Instance.new("ColorCorrectionEffect")
-			MapSat.cc.Name = "VFX_MapSaturationCC"
-			MapSat.cc.Parent = Lighting
-		end
+		if not MapSat.cc then MapSat.cc = Instance.new("ColorCorrectionEffect"); MapSat.cc.Name = "VFX_MapSaturationCC"; MapSat.cc.Parent = Lighting end
 		MapSat.cc.Enabled = true
 		MapSat.cc.Saturation = math.clamp(delta, -1, 2)
-	elseif MapSat.cc then
-		MapSat.cc:Destroy()
-		MapSat.cc = nil
-	end
+	elseif MapSat.cc then MapSat.cc:Destroy(); MapSat.cc = nil end
 end
-function MapSat.SetPercent(p)
-	MapSat.percent = math.clamp(p, Config.MapSaturation.Min, Config.MapSaturation.Max)
-	syncMapSaturation()
-end
-function MapSat.Reset()
-	MapSat.percent = Config.MapSaturation.Default
-	syncMapSaturation()
-end
+function MapSat.SetPercent(p) MapSat.percent = math.clamp(p, Config.MapSaturation.Min, Config.MapSaturation.Max); syncMapSaturation() end
+function MapSat.Reset() MapSat.percent = Config.MapSaturation.Default; syncMapSaturation() end
 
 local function mergeTarget(base, override)
 	local t = {}
@@ -590,19 +584,13 @@ local function buildWorldCache()
 	local cache = { light = snapshot(Lighting, LIGHT_PROPS) }
 	local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
 	local atmoCreated = false
-	if not atmo then
-		atmoCreated = true
-		atmo = Instance.new("Atmosphere"); atmo.Name = "VFX_WorldAtmosphere"; atmo.Density, atmo.Haze, atmo.Glare, atmo.Offset = 0, 0, 0, 0; atmo.Parent = Lighting
-	end
+	if not atmo then atmoCreated = true; atmo = Instance.new("Atmosphere"); atmo.Name = "VFX_WorldAtmosphere"; atmo.Density, atmo.Haze, atmo.Glare, atmo.Offset = 0, 0, 0, 0; atmo.Parent = Lighting end
 	cache.atmo = { inst = atmo, props = snapshot(atmo, ATMO_PROPS), created = atmoCreated }
 	local cc = Instance.new("ColorCorrectionEffect"); cc.Name = "VFX_WorldCC"; cc.Parent = Lighting; cache.cc = cc
 	local terrain = Workspace.Terrain
 	local clouds = terrain:FindFirstChildOfClass("Clouds")
 	local cloudsCreated = false
-	if not clouds then
-		cloudsCreated = true
-		clouds = Instance.new("Clouds"); clouds.Name = "VFX_WorldClouds"; clouds.Cover, clouds.Density = 0, 0; clouds.Parent = terrain
-	end
+	if not clouds then cloudsCreated = true; clouds = Instance.new("Clouds"); clouds.Name = "VFX_WorldClouds"; clouds.Cover, clouds.Density = 0, 0; clouds.Parent = terrain end
 	cache.clouds = { inst = clouds, props = snapshot(clouds, CLOUD_PROPS), created = cloudsCreated }
 	local sky = Lighting:FindFirstChildOfClass("Sky")
 	if sky then cache.sky = { inst = sky, props = snapshot(sky, SKY_PROPS), parent = sky.Parent } end
@@ -625,7 +613,6 @@ local function applyPreset(instant)
 	for _, t in ipairs(targets) do
 		if instant then applyProps(t[1], t[2]) else worldTween(t[1], t[2], Config.World.TweenTime) end
 	end
-	-- Небо: свой Sky со стандартными текстурами Roblox (без внешних ID) или правка родного
 	pcall(function()
 		local skyTarget
 		if preset.OwnSky then
@@ -787,7 +774,15 @@ function Zoom.Disable(instant)
 	end
 end
 
-local Trails = { enabled = false, gen = 0, pallets = {}, count = 0, scheduled = setmetatable({}, { __mode = "k" }) }
+----------------------------------------------------------------------
+-- Trails (оригинальный визуал + LOD-оптимизация)
+----------------------------------------------------------------------
+local Trails = {
+	enabled = false, gen = 0,
+	pallets = {}, count = 0,
+	scheduled = setmetatable({}, { __mode = "k" }),
+}
+
 local function buildTrailColorSequence(baseCol)
 	local h, s, v = baseCol:ToHSV()
 	local c0 = baseCol
@@ -818,43 +813,61 @@ function Trails.SetColor(col)
 	Config.Trails.SparkleColor = col
 	applyTrailColorToAll()
 end
+
 local function getLocalPalletCorners(entity)
 	if not entity or not entity.Parent or not entity:IsDescendantOf(Workspace) then return nil, nil end
 	local parts = {}
-	if entity:IsA("BasePart") then table.insert(parts, entity) else for _, d in ipairs(entity:GetDescendants()) do if d:IsA("BasePart") and d.Transparency < 0.95 then table.insert(parts, d) end end end
+	if entity:IsA("BasePart") then table.insert(parts, entity) else
+		for _, d in ipairs(entity:GetDescendants()) do
+			if d:IsA("BasePart") and d.Transparency < 0.95 then table.insert(parts, d) end
+		end
+	end
 	if #parts == 0 then return nil, nil end
 	local hostPart = nil
 	if entity:IsA("Model") and entity.PrimaryPart then hostPart = entity.PrimaryPart else
-		local bestScore = -1
-		for _, p in ipairs(parts) do local root = p.AssemblyRootPart; local score = p.Size.Magnitude + ((root == p) and 100 or 0); if score > bestScore then bestScore = score; hostPart = p end end
+		local best = -1
+		for _, p in ipairs(parts) do
+			local root = p.AssemblyRootPart
+			local score = p.Size.Magnitude + ((root == p) and 100 or 0)
+			if score > best then best = score; hostPart = p end
+		end
 	end
 	if not hostPart then return nil, nil end
-	local invHost = hostPart.CFrame:Inverse()
+	local inv = hostPart.CFrame:Inverse()
 	local minV = Vector3.new(math.huge, math.huge, math.huge)
 	local maxV = Vector3.new(-math.huge, -math.huge, -math.huge)
-	local cornerSigns = { Vector3.new(-0.5, -0.5, -0.5), Vector3.new(0.5, -0.5, -0.5), Vector3.new(-0.5, 0.5, -0.5), Vector3.new(0.5, 0.5, -0.5), Vector3.new(-0.5, -0.5, 0.5), Vector3.new(0.5, -0.5, 0.5), Vector3.new(-0.5, 0.5, 0.5), Vector3.new(0.5, 0.5, 0.5) }
+	local signs = { Vector3.new(-.5,-.5,-.5), Vector3.new(.5,-.5,-.5), Vector3.new(-.5,.5,-.5), Vector3.new(.5,.5,-.5),
+	                Vector3.new(-.5,-.5,.5), Vector3.new(.5,-.5,.5), Vector3.new(-.5,.5,.5), Vector3.new(.5,.5,.5) }
 	for _, p in ipairs(parts) do
-		local relCf = invHost * p.CFrame
-		local sz = p.Size
-		for _, s in ipairs(cornerSigns) do
-			local localPt = relCf * (sz * s)
-			minV = Vector3.new(math.min(minV.X, localPt.X), math.min(minV.Y, localPt.Y), math.min(minV.Z, localPt.Z))
-			maxV = Vector3.new(math.max(maxV.X, localPt.X), math.max(maxV.Y, localPt.Y), math.max(maxV.Z, localPt.Z))
+		local rel = inv * p.CFrame
+		for _, s in ipairs(signs) do
+			local pt = rel * (p.Size * s)
+			minV = Vector3.new(math.min(minV.X, pt.X), math.min(minV.Y, pt.Y), math.min(minV.Z, pt.Z))
+			maxV = Vector3.new(math.max(maxV.X, pt.X), math.max(maxV.Y, pt.Y), math.max(maxV.Z, pt.Z))
 		end
 	end
 	local c = Config.Trails
-	local spanX = maxV.X - minV.X; local spanZ = maxV.Z - minV.Z
-	local insetX = spanX * math.clamp(c.CornerInset, 0, 0.3); local insetZ = spanZ * math.clamp(c.CornerInset, 0, 0.3)
+	local sx = maxV.X - minV.X; local sz = maxV.Z - minV.Z
+	local ix = sx * math.clamp(c.CornerInset, 0, 0.3); local iz = sz * math.clamp(c.CornerInset, 0, 0.3)
 	local midY = (minV.Y + maxV.Y) * 0.5
-	local corners = { Vector3.new(minV.X + insetX, midY, minV.Z + insetZ), Vector3.new(maxV.X - insetX, midY, minV.Z + insetZ), Vector3.new(maxV.X - insetX, midY, maxV.Z - insetZ), Vector3.new(minV.X + insetX, midY, maxV.Z - insetZ) }
-	return hostPart, corners
+	return hostPart, {
+		Vector3.new(minV.X + ix, midY, minV.Z + iz),
+		Vector3.new(maxV.X - ix, midY, minV.Z + iz),
+		Vector3.new(maxV.X - ix, midY, maxV.Z - iz),
+		Vector3.new(minV.X + ix, midY, maxV.Z - iz),
+	}
 end
+
 local function removePalletTrails(entity)
 	local data = Trails.pallets[entity]
 	if not data then return end
-	for _, inst in ipairs(data.instances) do if inst and inst.Parent then inst:Destroy() end end
-	Trails.pallets[entity] = nil; Trails.count -= 1
+	for _, inst in ipairs(data.instances) do
+		if inst and inst.Parent then inst:Destroy() end
+	end
+	Trails.pallets[entity] = nil
+	Trails.count -= 1
 end
+
 local function buildCornerTrailsFor(entity)
 	if not Trails.enabled or Trails.pallets[entity] then return end
 	if Trails.count >= Config.Trails.MaxPallets then return end
@@ -945,9 +958,10 @@ local function buildCornerTrailsFor(entity)
 		if burst then table.insert(instances, burst) end
 		table.insert(trailList, { trail = tr, sparkle = sparkle, burst = burst })
 	end
-	Trails.pallets[entity] = { hostPart = hostPart, trails = trailList, instances = instances }
+	Trails.pallets[entity] = { hostPart = hostPart, trails = trailList, instances = instances, lastOn = nil }
 	Trails.count += 1
 end
+
 local function schedulePalletFromDescendant(desc)
 	if not Trails.enabled then return end
 	if not desc:IsA("BasePart") or desc:IsA("Terrain") then return end
@@ -962,12 +976,28 @@ local function schedulePalletFromDescendant(desc)
 		if Trails.enabled then buildCornerTrailsFor(entity) end
 	end)
 end
+
+local pendingCheck = setmetatable({}, { __mode = "k" })
+local pendingTimer = nil
+local function flushCheck()
+	pendingTimer = nil
+	local q = pendingCheck; pendingCheck = setmetatable({}, { __mode = "k" })
+	for part in pairs(q) do
+		if part.Parent and Trails.enabled then pcall(schedulePalletFromDescendant, part) end
+	end
+end
+
 function Trails.Enable()
 	if Trails.enabled then return end
 	Trails.enabled = true; Trails.gen += 1
 	local gen = Trails.gen
 	scanWorkspace(schedulePalletFromDescendant, function() return gen ~= Trails.gen end)
-	Trails.addedConn = Workspace.DescendantAdded:Connect(function(d) if d:IsA("BasePart") then schedulePalletFromDescendant(d) end end)
+	Trails.addedConn = Workspace.DescendantAdded:Connect(function(d)
+		if d:IsA("BasePart") then
+			pendingCheck[d] = true
+			if not pendingTimer then pendingTimer = task.delay(0.15, flushCheck) end
+		end
+	end)
 	local acc = 0
 	Trails.loopConn = RunService.Heartbeat:Connect(function(dt)
 		acc += dt
@@ -976,14 +1006,19 @@ function Trails.Enable()
 		local c = Config.Trails; local cam = Workspace.CurrentCamera; local camPos = cam and cam.CFrame.Position
 		for entity, data in pairs(Trails.pallets) do
 			local hp = data.hostPart
-			if not entity.Parent or not entity:IsDescendantOf(Workspace) or not hp or not hp.Parent then removePalletTrails(entity) else
+			if not entity.Parent or not entity:IsDescendantOf(Workspace) or not hp or not hp.Parent then
+				removePalletTrails(entity)
+			else
 				local speed = hp.AssemblyLinearVelocity.Magnitude
 				local on = (not hp.Anchored) and (speed >= c.MinSpeed)
 				if on and camPos then on = (hp.Position - camPos).Magnitude <= c.MaxDistance end
-				for _, pair in ipairs(data.trails) do
-					if pair.trail.Enabled ~= on then pair.trail.Enabled = on end
-					if pair.sparkle and pair.sparkle.Enabled ~= on then pair.sparkle.Enabled = on end
-					if pair.burst and pair.burst.Enabled ~= on then pair.burst.Enabled = on end
+				if data.lastOn ~= on then
+					data.lastOn = on
+					for _, pair in ipairs(data.trails) do
+						if pair.trail.Enabled ~= on then pair.trail.Enabled = on end
+						if pair.sparkle and pair.sparkle.Enabled ~= on then pair.sparkle.Enabled = on end
+						if pair.burst and pair.burst.Enabled ~= on then pair.burst.Enabled = on end
+					end
 				end
 			end
 		end
@@ -994,9 +1029,16 @@ function Trails.Disable()
 	Trails.enabled = false; Trails.gen += 1
 	if Trails.addedConn then Trails.addedConn:Disconnect(); Trails.addedConn = nil end
 	if Trails.loopConn then Trails.loopConn:Disconnect(); Trails.loopConn = nil end
-	for entity in pairs(Trails.pallets) do removePalletTrails(entity) end
+	if pendingTimer then task.cancel(pendingTimer); pendingTimer = nil end
+	pendingCheck = setmetatable({}, { __mode = "k" })
+	local entities = {}
+	for entity in pairs(Trails.pallets) do table.insert(entities, entity) end
+	for _, entity in ipairs(entities) do removePalletTrails(entity) end
 end
 
+----------------------------------------------------------------------
+-- Chams
+----------------------------------------------------------------------
 local Chams = { enabled = false, singleTarget = false, targetName = nil, highlights = {}, charConns = {}, conns = {}, onChanged = nil }
 local function removeHighlight(player) local hl = Chams.highlights[player]; if hl then hl:Destroy(); Chams.highlights[player] = nil end end
 local function shouldHighlight(player)
@@ -1042,10 +1084,7 @@ function Chams.SetSingleMode(state)
 	Chams.singleTarget = (state == true)
 	if Chams.singleTarget and (not Chams.targetName or Chams.targetName == "") then
 		for _, p in ipairs(Players:GetPlayers()) do
-			if p ~= LocalPlayer or Config.Chams.IncludeLocalPlayer then
-				Chams.targetName = p.Name
-				break
-			end
+			if p ~= LocalPlayer or Config.Chams.IncludeLocalPlayer then Chams.targetName = p.Name; break end
 		end
 	end
 	refreshAllChams()
@@ -1053,9 +1092,7 @@ function Chams.SetSingleMode(state)
 end
 function Chams.SetTarget(name)
 	Chams.targetName = name
-	if name and name ~= "" then
-		Chams.singleTarget = true
-	end
+	if name and name ~= "" then Chams.singleTarget = true end
 	refreshAllChams()
 	if Chams.onChanged then Chams.onChanged() end
 end
@@ -1063,17 +1100,11 @@ function Chams.Enable()
 	if Chams.enabled then return end
 	Chams.enabled = true
 	for _, p in ipairs(Players:GetPlayers()) do watchPlayer(p) end
-	table.insert(Chams.conns, Players.PlayerAdded:Connect(function(p)
-		watchPlayer(p)
-		if Chams.onChanged then Chams.onChanged() end
-	end))
+	table.insert(Chams.conns, Players.PlayerAdded:Connect(function(p) watchPlayer(p); if Chams.onChanged then Chams.onChanged() end end))
 	table.insert(Chams.conns, Players.PlayerRemoving:Connect(function(p)
 		removeHighlight(p)
 		local cn = Chams.charConns[p]; if cn then cn:Disconnect(); Chams.charConns[p] = nil end
-		if Chams.singleTarget and Chams.targetName == p.Name then
-			Chams.targetName = nil
-			refreshAllChams()
-		end
+		if Chams.singleTarget and Chams.targetName == p.Name then Chams.targetName = nil; refreshAllChams() end
 		if Chams.onChanged then Chams.onChanged() end
 	end))
 	refreshAllChams()
@@ -1087,6 +1118,9 @@ function Chams.Disable()
 	for p in pairs(Chams.highlights) do removeHighlight(p) end
 end
 
+----------------------------------------------------------------------
+-- AntiLag
+----------------------------------------------------------------------
 local AntiLag = { enabled = false, prevDisabled = nil, scriptRef = nil, bindKey = Config.AntiLag.DefaultBind }
 local function findBeamScript() local ps = LocalPlayer:FindFirstChild("PlayerScripts"); if not ps then return nil end; return ps:FindFirstChild("CharacterAndBeamMove", true) end
 function AntiLag.Enable()
@@ -1104,15 +1138,10 @@ function AntiLag.Disable()
 end
 
 ----------------------------------------------------------------------
--- HORIZONTAL BLACK & YELLOW GUI + COLOR PICKER + MAP SATURATION
-----------------------------------------------------------------------
-----------------------------------------------------------------------
--- Particles Module: звёзды / сердца / ромбы / круги вокруг игрока
--- (рисуется обычными Frame в BillboardGui, без внешних ID -> работает везде)
+-- Particles
 ----------------------------------------------------------------------
 local Particles = {
-	enabled = false,
-	shape = "Star", motion = "Rise",
+	enabled = false, shape = "Star", motion = "Rise",
 	color = Color3.fromRGB(255, 210, 30), rainbow = false,
 	distance = 30, count = 50, size = 4, speed = 4,
 	list = {}, folder = nil, conn = nil, t = 0,
@@ -1185,15 +1214,13 @@ local function pCreate(shapeName)
 	holder.BackgroundTransparency = 1; holder.BorderSizePixel = 0; holder.Parent = bb
 	local frames = {}
 	local c = UDim2.fromScale(0.5, 0.5)
-	if shapeName == "Circle" then
-		frames[1] = pFrame(holder, UDim2.fromScale(0.8, 0.8), c, 0, true, col)
-	elseif shapeName == "Diamond" then
-		frames[1] = pFrame(holder, UDim2.fromScale(0.62, 0.62), c, 45, false, col)
+	if shapeName == "Circle" then frames[1] = pFrame(holder, UDim2.fromScale(0.8, 0.8), c, 0, true, col)
+	elseif shapeName == "Diamond" then frames[1] = pFrame(holder, UDim2.fromScale(0.62, 0.62), c, 45, false, col)
 	elseif shapeName == "Heart" then
 		frames[1] = pFrame(holder, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.5, 0.6), 45, false, col)
 		frames[2] = pFrame(holder, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.323, 0.423), 0, true, col)
 		frames[3] = pFrame(holder, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.677, 0.423), 0, true, col)
-	else -- Star: блестящая 4-лучевая звезда
+	else
 		frames[1] = pNeedle(holder, UDim2.fromScale(1, 0.2), 0, col, false)
 		frames[2] = pNeedle(holder, UDim2.fromScale(0.2, 1), 0, col, true)
 		frames[3] = pNeedle(holder, UDim2.fromScale(0.75, 0.12), 45, col, false)
@@ -1306,7 +1333,7 @@ function Particles.Enable()
 	Particles.enabled = true
 	Particles.t = 0
 	Particles.Rebuild()
-	Particles.conn = RunService.RenderStepped:Connect(function(dt) pcall(pStep, dt) end)
+	Particles.conn = RunService.Heartbeat:Connect(function(dt) pcall(pStep, dt) end)
 end
 function Particles.Disable()
 	if not Particles.enabled then return end
@@ -1315,10 +1342,10 @@ function Particles.Disable()
 	Particles.Clear()
 	if Particles.folder then Particles.folder:Destroy(); Particles.folder = nil end
 end
-end -- do (Particles helpers)
+end
 
 ----------------------------------------------------------------------
--- Atmosphere Module: время суток, блум, лучи солнца, туман, мокрая земля
+-- Atmosphere
 ----------------------------------------------------------------------
 local Atmo = {
 	time  = { on = false, v = 1080 },
@@ -1366,14 +1393,12 @@ do
 				at.Haze = 0.5 + 7.5 * h / 100
 				at.Color = Atmo.fog.color
 				at.Decay = Atmo.fog.color:Lerp(Color3.new(0, 0, 0), 0.45)
-			elseif Atmo.atmoSnap then
-				restoreAtmosphere()
-			end
+			elseif Atmo.atmoSnap then restoreAtmosphere() end
 		end
 	end
 	local function refreshLoop()
 		if anyOn() and not Atmo.conn then
-			Atmo.conn = RunService.RenderStepped:Connect(function() pcall(step) end)
+			Atmo.conn = RunService.Heartbeat:Connect(function() pcall(step) end)
 		elseif not anyOn() and Atmo.conn then
 			Atmo.conn:Disconnect(); Atmo.conn = nil
 		end
@@ -1407,29 +1432,16 @@ do
 	end
 
 	Atmo.mods.time = {
-		Enable = function()
-			if Atmo.time.on then return end
-			Atmo.orig.time = Lighting.ClockTime; Atmo.time.on = true; refreshLoop()
-		end,
-		Disable = function()
-			if not Atmo.time.on then return end
-			Atmo.time.on = false; refreshLoop()
-			if Atmo.orig.time then Lighting.ClockTime = Atmo.orig.time; Atmo.orig.time = nil end
-		end,
+		Enable = function() if Atmo.time.on then return end; Atmo.orig.time = Lighting.ClockTime; Atmo.time.on = true; refreshLoop() end,
+		Disable = function() if not Atmo.time.on then return end; Atmo.time.on = false; refreshLoop(); if Atmo.orig.time then Lighting.ClockTime = Atmo.orig.time; Atmo.orig.time = nil end end,
 	}
 	Atmo.mods.bloom = {
 		Enable = function() Atmo.bloom.on = true; Atmo.ApplyStatic("bloom") end,
-		Disable = function()
-			Atmo.bloom.on = false
-			if Atmo.inst.bloom then Atmo.inst.bloom:Destroy(); Atmo.inst.bloom = nil end
-		end,
+		Disable = function() Atmo.bloom.on = false; if Atmo.inst.bloom then Atmo.inst.bloom:Destroy(); Atmo.inst.bloom = nil end end,
 	}
 	Atmo.mods.rays = {
 		Enable = function() Atmo.rays.on = true; Atmo.ApplyStatic("rays") end,
-		Disable = function()
-			Atmo.rays.on = false
-			if Atmo.inst.rays then Atmo.inst.rays:Destroy(); Atmo.inst.rays = nil end
-		end,
+		Disable = function() Atmo.rays.on = false; if Atmo.inst.rays then Atmo.inst.rays:Destroy(); Atmo.inst.rays = nil end end,
 	}
 	Atmo.mods.fog = {
 		Enable = function()
@@ -1455,20 +1467,20 @@ do
 end
 
 local Features = {
-	{ id = "Studs",   tab = "Visual", order = 1, title = "Текстура досок", desc = "Материалы как у магмы", module = Studs },
-	{ id = "Trails",  tab = "Visual", order = 2, title = "Трейсер углов",  desc = "Толстый след и частицы", module = Trails },
-	{ id = "Chams",   tab = "Visual", order = 3, title = "Чамсы игроков",  desc = "Подсветка всех или 1 цели", module = Chams },
-	{ id = "Particles", tab = "Visual", order = 5, title = "Партиклы",     desc = "Звёзды, сердечки, ромбики", module = Particles },
-	{ id = "World",   tab = "World",  order = 1, title = "Погода и небо",  desc = "Смена времени и атмосферы", module = World },
-	{ id = "Shaders", tab = "World",  order = 2, title = "Шейдеры",        desc = "Bloom, тон и лучи", module = Shaders },
+	{ id = "Studs",     tab = "Visual", order = 1, title = "Текстура досок", desc = "Материалы как у магмы", module = Studs },
+	{ id = "Trails",    tab = "Visual", order = 2, title = "Трейсер углов",  desc = "Толстый след и частицы", module = Trails },
+	{ id = "Chams",     tab = "Visual", order = 3, title = "Чамсы игроков",  desc = "Подсветка всех или 1 цели", module = Chams },
+	{ id = "Particles", tab = "Visual", order = 5, title = "Партиклы",       desc = "Звёзды, сердечки, ромбики", module = Particles },
+	{ id = "World",     tab = "World",  order = 1, title = "Погода и небо",  desc = "Смена времени и атмосферы", module = World },
+	{ id = "Shaders",   tab = "World",  order = 2, title = "Шейдеры",        desc = "Bloom, тон и лучи", module = Shaders },
 	{ id = "AtmoTime",  tab = "Atmo", col = "L", order = 1,  title = "Время суток",   desc = "Своё время, заморозка", module = Atmo.mods.time },
 	{ id = "AtmoBloom", tab = "Atmo", col = "L", order = 10, title = "Блум",          desc = "Свечение ярких мест",   module = Atmo.mods.bloom },
 	{ id = "AtmoRays",  tab = "Atmo", col = "L", order = 20, title = "Лучи солнца",   desc = "Sun rays",              module = Atmo.mods.rays },
 	{ id = "AtmoFog",   tab = "Atmo", col = "R", order = 1,  title = "Туман и дымка", desc = "Дальность, цвет, дымка", module = Atmo.mods.fog },
 	{ id = "AtmoWet",   tab = "Atmo", col = "R", order = 20, title = "Мокрая земля",  desc = "Блеск и затемнение карты", module = Atmo.mods.wet },
-	{ id = "Fov",     tab = "Misc",   order = 1, title = "Свой FOV",       desc = "Угол обзора камеры", module = Fov },
-	{ id = "Zoom",    tab = "Misc",   order = 2, title = "Зум на C",       desc = "Удержание приближения", module = Zoom, defaultOn = true },
-	{ id = "AntiLag", tab = "Misc",   order = 3, title = "Анти-лаг",       desc = "Отключает лучи", module = AntiLag, bindable = true },
+	{ id = "Fov",       tab = "Misc",   order = 1, title = "Свой FOV",       desc = "Угол обзора камеры", module = Fov },
+	{ id = "Zoom",      tab = "Misc",   order = 2, title = "Зум на C",       desc = "Удержание приближения", module = Zoom, defaultOn = true },
+	{ id = "AntiLag",   tab = "Misc",   order = 3, title = "Анти-лаг",       desc = "Отключает лучи", module = AntiLag, bindable = true },
 }
 
 local M = Config.Menu
@@ -1487,9 +1499,7 @@ local window = new("CanvasGroup", {
 	Name = "Window",
 	Size = UDim2.fromOffset(M.Width, M.Height),
 	Position = UDim2.new(0.5, -math.floor(M.Width / 2), 0.5, -math.floor(M.Height / 2)),
-	BackgroundColor3 = M.Background,
-	BorderSizePixel = 0,
-	Parent = gui,
+	BackgroundColor3 = M.Background, BorderSizePixel = 0, Parent = gui,
 })
 corner(window, 12)
 new("UIStroke", { Color = M.AccentDim, Thickness = 1.4, Parent = window })
@@ -1499,11 +1509,9 @@ local topBar = new("Frame", { Size = UDim2.new(1, 0, 0, 42), BackgroundColor3 = 
 new("UIPadding", { PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 12), Parent = topBar })
 new("Frame", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(0, 21), Size = UDim2.fromOffset(4, 18), BackgroundColor3 = M.Accent, BorderSizePixel = 0, Parent = topBar })
 new("TextLabel", { Position = UDim2.fromOffset(12, 0), Size = UDim2.new(0.45, 0, 1, 0), BackgroundTransparency = 1, Text = "Visual by:Neonkaaa", Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = M.Accent, TextXAlignment = Enum.TextXAlignment.Left, Parent = topBar })
-
 local closeBtn = new("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(24, 24), BackgroundColor3 = M.Danger, AutoButtonColor = false, Text = "X", Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = M.Text, Parent = topBar })
 corner(closeBtn, 6)
 closeBtn.Activated:Connect(function() window.Visible = false end)
-
 local keyBadge = new("TextLabel", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -32, 0.5, 0), Size = UDim2.fromOffset(82, 24), BackgroundColor3 = M.SurfaceAlt, Text = Config.MenuKey.Name, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = M.Accent, Parent = topBar })
 corner(keyBadge, 6)
 
@@ -1527,13 +1535,9 @@ local SIDEBAR_W = 150
 local body = new("ScrollingFrame", {
 	Position = UDim2.fromOffset(SIDEBAR_W, 42),
 	Size = UDim2.new(1, -SIDEBAR_W, 1, -42),
-	BackgroundTransparency = 1,
-	BorderSizePixel = 0,
-	CanvasSize = UDim2.new(0, 0, 0, 0),
-	AutomaticCanvasSize = Enum.AutomaticSize.Y,
-	ScrollingDirection = Enum.ScrollingDirection.Y,
-	ScrollBarThickness = 4,
-	ScrollBarImageColor3 = M.Accent,
+	BackgroundTransparency = 1, BorderSizePixel = 0,
+	CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = 4, ScrollBarImageColor3 = M.Accent,
 	Parent = window,
 })
 new("UIPadding", { PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 10), PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 14), Parent = body })
@@ -1629,7 +1633,7 @@ local function createToggleCard(parent, order, feature)
 	return row
 end
 
--- Вкладка "Визуал": 3 колонки
+-- Вкладка "Визуал"
 local visualSplit = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 1, Parent = tabPages.Visual })
 local colLeft = new("Frame", { Size = UDim2.new(0.36, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Parent = visualSplit })
 new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = colLeft })
@@ -1687,63 +1691,22 @@ local studsUI = createPresetGrid(colLeft, 4, Config.Studs.Order, Config.Studs.Pr
 	markDirty()
 end)
 
--- Колор-пикер (спектр + насыщенность сверху, яркость снизу) для Чамсов и Трейсов
+-- Колор-пикер
 local pickerHeader = new("Frame", { Size = UDim2.new(1, 0, 0, 22), BackgroundTransparency = 1, LayoutOrder = 1, Parent = colMid })
-local pickChamsBtn = new("TextButton", {
-	Size = UDim2.new(1 / 3, -3, 1, 0),
-	BackgroundColor3 = M.Accent,
-	AutoButtonColor = false,
-	Text = "Чамсы",
-	Font = Enum.Font.GothamBold,
-	TextSize = 10,
-	TextColor3 = M.TextOnAccent,
-	Parent = pickerHeader,
-})
+local pickChamsBtn = new("TextButton", { Size = UDim2.new(1 / 3, -3, 1, 0), BackgroundColor3 = M.Accent, AutoButtonColor = false, Text = "Чамсы", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = M.TextOnAccent, Parent = pickerHeader })
 corner(pickChamsBtn, 5)
-
-local pickTrailsBtn = new("TextButton", {
-	AnchorPoint = Vector2.new(0.5, 0),
-	Position = UDim2.new(0.5, 0, 0, 0),
-	Size = UDim2.new(1 / 3, -3, 1, 0),
-	BackgroundColor3 = M.SurfaceAlt,
-	AutoButtonColor = false,
-	Text = "Трейсы",
-	Font = Enum.Font.GothamBold,
-	TextSize = 10,
-	TextColor3 = M.Text,
-	Parent = pickerHeader,
-})
+local pickTrailsBtn = new("TextButton", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0), Size = UDim2.new(1 / 3, -3, 1, 0), BackgroundColor3 = M.SurfaceAlt, AutoButtonColor = false, Text = "Трейсы", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = M.Text, Parent = pickerHeader })
 corner(pickTrailsBtn, 5)
-
-local pickPartBtn = new("TextButton", {
-	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, 0, 0, 0),
-	Size = UDim2.new(1 / 3, -3, 1, 0),
-	BackgroundColor3 = M.SurfaceAlt,
-	AutoButtonColor = false,
-	Text = "Партиклы",
-	Font = Enum.Font.GothamBold,
-	TextSize = 10,
-	TextColor3 = M.Text,
-	Parent = pickerHeader,
-})
+local pickPartBtn = new("TextButton", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.new(1 / 3, -3, 1, 0), BackgroundColor3 = M.SurfaceAlt, AutoButtonColor = false, Text = "Партиклы", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = M.Text, Parent = pickerHeader })
 corner(pickPartBtn, 5)
 
 local colorPreview = new("Frame", { Size = UDim2.new(1, 0, 0, 12), BackgroundColor3 = Config.Chams.FillColor, BorderSizePixel = 0, LayoutOrder = 2, Parent = colMid })
 corner(colorPreview, 4)
 new("UIStroke", { Color = M.SurfaceAlt, Thickness = 1, Parent = colorPreview })
 
-local svBox = new("Frame", {
-	Size = UDim2.new(1, 0, 0, 92),
-	BackgroundColor3 = Color3.new(1, 1, 1),
-	BorderSizePixel = 0,
-	ClipsDescendants = true,
-	LayoutOrder = 3,
-	Parent = colMid,
-})
+local svBox = new("Frame", { Size = UDim2.new(1, 0, 0, 92), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ClipsDescendants = true, LayoutOrder = 3, Parent = colMid })
 corner(svBox, 4)
 new("UIStroke", { Color = Color3.fromRGB(25, 25, 25), Thickness = 1, Parent = svBox })
-
 new("UIGradient", {
 	Color = ColorSequence.new({
 		ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 0)),
@@ -1756,80 +1719,19 @@ new("UIGradient", {
 	}),
 	Parent = svBox,
 })
-
-local satWhiteOverlay = new("Frame", {
-	Size = UDim2.new(1, 0, 1, 0),
-	BackgroundColor3 = Color3.new(1, 1, 1),
-	BorderSizePixel = 0,
-	ZIndex = 2,
-	Parent = svBox,
-})
-new("UIGradient", {
-	Rotation = 90,
-	Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(1, 0),
-	}),
-	Parent = satWhiteOverlay,
-})
-
-local svCursor = new("Frame", {
-	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.15, 0),
-	Size = UDim2.fromOffset(8, 8),
-	BackgroundColor3 = Color3.fromRGB(10, 10, 10),
-	BorderSizePixel = 0,
-	ZIndex = 4,
-	Parent = svBox,
-})
+local satWhiteOverlay = new("Frame", { Size = UDim2.new(1, 0, 1, 0), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = 2, Parent = svBox })
+new("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0) }), Parent = satWhiteOverlay })
+local svCursor = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.15, 0), Size = UDim2.fromOffset(8, 8), BackgroundColor3 = Color3.fromRGB(10, 10, 10), BorderSizePixel = 0, ZIndex = 4, Parent = svBox })
 new("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 1.5, Parent = svCursor })
+local svHit = new("TextButton", { Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 5, Parent = svBox })
 
-local svHit = new("TextButton", {
-	Size = UDim2.new(1, 0, 1, 0),
-	BackgroundTransparency = 1,
-	Text = "",
-	AutoButtonColor = false,
-	ZIndex = 5,
-	Parent = svBox,
-})
-
-local valBar = new("Frame", {
-	Size = UDim2.new(1, 0, 0, 16),
-	BackgroundColor3 = Color3.new(1, 1, 1),
-	BorderSizePixel = 0,
-	ClipsDescendants = true,
-	LayoutOrder = 4,
-	Parent = colMid,
-})
+local valBar = new("Frame", { Size = UDim2.new(1, 0, 0, 16), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ClipsDescendants = true, LayoutOrder = 4, Parent = colMid })
 corner(valBar, 4)
 new("UIStroke", { Color = Color3.fromRGB(25, 25, 25), Thickness = 1, Parent = valBar })
-new("UIGradient", {
-	Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(12, 12, 12)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255)),
-	}),
-	Parent = valBar,
-})
-
-local valCursor = new("Frame", {
-	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.new(0.88, 0, 0.5, 0),
-	Size = UDim2.new(0, 6, 1, 2),
-	BackgroundColor3 = Color3.fromRGB(10, 10, 10),
-	BorderSizePixel = 0,
-	ZIndex = 4,
-	Parent = valBar,
-})
+new("UIGradient", { Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(12, 12, 12)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255)) }), Parent = valBar })
+local valCursor = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.88, 0, 0.5, 0), Size = UDim2.new(0, 6, 1, 2), BackgroundColor3 = Color3.fromRGB(10, 10, 10), BorderSizePixel = 0, ZIndex = 4, Parent = valBar })
 new("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 1.5, Parent = valCursor })
-
-local valHit = new("TextButton", {
-	Size = UDim2.new(1, 0, 1, 0),
-	BackgroundTransparency = 1,
-	Text = "",
-	AutoButtonColor = false,
-	ZIndex = 5,
-	Parent = valBar,
-})
+local valHit = new("TextButton", { Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 5, Parent = valBar })
 
 local activePickerTarget = "Chams"
 local pickerState = {
@@ -1837,7 +1739,6 @@ local pickerState = {
 	Trails = { h = 0.13, s = 0.82, v = 1 },
 	Particles = { h = 0.13, s = 0.88, v = 1 },
 }
-
 local function initPickerFromCurrentColors()
 	local ch, cs, cv = Config.Chams.FillColor:ToHSV()
 	pickerState.Chams = { h = ch, s = cs, v = cv }
@@ -1865,31 +1766,22 @@ local function syncPickerVisuals()
 	pickPartBtn.BackgroundColor3 = isParts and M.Accent or M.SurfaceAlt
 	pickPartBtn.TextColor3 = isParts and M.TextOnAccent or M.Text
 
-	if isChams then
-		Chams.SetColor(finalColor)
-	elseif isTrails then
-		Trails.SetColor(finalColor)
-	else
-		Particles.SetColor(finalColor)
-	end
+	if isChams then Chams.SetColor(finalColor)
+	elseif isTrails then Trails.SetColor(finalColor)
+	else Particles.SetColor(finalColor) end
 end
 
 local function updateSVFromPos(pos)
 	local st = pickerState[activePickerTarget]
 	local rx = math.clamp((pos.X - svBox.AbsolutePosition.X) / math.max(svBox.AbsoluteSize.X, 1), 0, 1)
 	local ry = math.clamp((pos.Y - svBox.AbsolutePosition.Y) / math.max(svBox.AbsoluteSize.Y, 1), 0, 1)
-	st.h = rx
-	st.s = 1 - ry
-	syncPickerVisuals()
+	st.h = rx; st.s = 1 - ry; syncPickerVisuals()
 end
-
 local function updateValFromX(x)
 	local st = pickerState[activePickerTarget]
 	local rx = math.clamp((x - valBar.AbsolutePosition.X) / math.max(valBar.AbsoluteSize.X, 1), 0, 1)
-	st.v = rx
-	syncPickerVisuals()
+	st.v = rx; syncPickerVisuals()
 end
-
 do
 	local svConn
 	svHit.InputBegan:Connect(function(input)
@@ -1897,77 +1789,34 @@ do
 		updateSVFromPos(input.Position)
 		if svConn then svConn:Disconnect() end
 		svConn = UserInputService.InputChanged:Connect(function(i)
-			if i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch then
-				updateSVFromPos(i.Position)
-			end
+			if i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch then updateSVFromPos(i.Position) end
 		end)
-		input.Changed:Connect(function()
-			if input.UserInputState == Enum.UserInputState.End and svConn then svConn:Disconnect(); svConn = nil end
-		end)
+		input.Changed:Connect(function() if input.UserInputState == Enum.UserInputState.End and svConn then svConn:Disconnect(); svConn = nil end end)
 	end)
-
 	local valConn
 	valHit.InputBegan:Connect(function(input)
 		if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
 		updateValFromX(input.Position.X)
 		if valConn then valConn:Disconnect() end
 		valConn = UserInputService.InputChanged:Connect(function(i)
-			if i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch then
-				updateValFromX(i.Position.X)
-			end
+			if i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch then updateValFromX(i.Position.X) end
 		end)
-		input.Changed:Connect(function()
-			if input.UserInputState == Enum.UserInputState.End and valConn then valConn:Disconnect(); valConn = nil end
-		end)
+		input.Changed:Connect(function() if input.UserInputState == Enum.UserInputState.End and valConn then valConn:Disconnect(); valConn = nil end end)
 	end)
 end
-
 pickChamsBtn.Activated:Connect(function() activePickerTarget = "Chams"; syncPickerVisuals() end)
 pickTrailsBtn.Activated:Connect(function() activePickerTarget = "Trails"; syncPickerVisuals() end)
 pickPartBtn.Activated:Connect(function() activePickerTarget = "Particles"; syncPickerVisuals() end)
 syncPickerVisuals()
 
--- Правая колонка: выбор 1 игрока для чамсов + кнопка обновления списка
+-- Правая колонка: чамсы
 new("TextLabel", { Size = UDim2.new(1, 0, 0, 16), BackgroundTransparency = 1, Text = "ЦЕЛЬ ДЛЯ ЧАМСОВ", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = M.Accent, TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = 1, Parent = colRight })
-
 local chamsTopRow = new("Frame", { Size = UDim2.new(1, 0, 0, 24), BackgroundTransparency = 1, LayoutOrder = 2, Parent = colRight })
-local modeBtn = new("TextButton", {
-	Size = UDim2.new(0.48, -2, 1, 0),
-	BackgroundColor3 = M.SurfaceAlt,
-	AutoButtonColor = false,
-	Text = "Все",
-	Font = Enum.Font.GothamBold,
-	TextSize = 10,
-	TextColor3 = M.Text,
-	Parent = chamsTopRow,
-})
+local modeBtn = new("TextButton", { Size = UDim2.new(0.48, -2, 1, 0), BackgroundColor3 = M.SurfaceAlt, AutoButtonColor = false, Text = "Все", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = M.Text, Parent = chamsTopRow })
 corner(modeBtn, 5)
-
-local refreshPlayersBtn = new("TextButton", {
-	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, 0, 0, 0),
-	Size = UDim2.new(0.52, -2, 1, 0),
-	BackgroundColor3 = M.Accent,
-	AutoButtonColor = false,
-	Text = "Обновить",
-	Font = Enum.Font.GothamBold,
-	TextSize = 10,
-	TextColor3 = M.TextOnAccent,
-	Parent = chamsTopRow,
-})
+local refreshPlayersBtn = new("TextButton", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.new(0.52, -2, 1, 0), BackgroundColor3 = M.Accent, AutoButtonColor = false, Text = "Обновить", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = M.TextOnAccent, Parent = chamsTopRow })
 corner(refreshPlayersBtn, 5)
-
-local playerScroll = new("ScrollingFrame", {
-	Size = UDim2.new(1, 0, 0, 134),
-	BackgroundColor3 = M.Background,
-	BorderSizePixel = 0,
-	ScrollBarThickness = 3,
-	ScrollBarImageColor3 = M.Accent,
-	CanvasSize = UDim2.fromOffset(0, 0),
-	AutomaticCanvasSize = Enum.AutomaticSize.Y,
-	LayoutOrder = 3,
-	Parent = colRight,
-})
+local playerScroll = new("ScrollingFrame", { Size = UDim2.new(1, 0, 0, 134), BackgroundColor3 = M.Background, BorderSizePixel = 0, ScrollBarThickness = 3, ScrollBarImageColor3 = M.Accent, CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, LayoutOrder = 3, Parent = colRight })
 corner(playerScroll, 6)
 new("UIStroke", { Color = M.SurfaceAlt, Thickness = 1, Parent = playerScroll })
 new("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 4), PaddingLeft = UDim.new(0, 4), PaddingRight = UDim.new(0, 4), Parent = playerScroll })
@@ -1980,7 +1829,6 @@ local function rebuildPlayerList()
 	modeBtn.Text = Chams.singleTarget and "1 игрок" or "Все"
 	modeBtn.BackgroundColor3 = Chams.singleTarget and M.Accent or M.SurfaceAlt
 	modeBtn.TextColor3 = Chams.singleTarget and M.TextOnAccent or M.Text
-
 	local list = Players:GetPlayers()
 	local idx = 0
 	for _, p in ipairs(list) do
@@ -1989,16 +1837,11 @@ local function rebuildPlayerList()
 			local isPicked = Chams.singleTarget and (Chams.targetName == p.Name)
 			local labelText = (p.DisplayName ~= p.Name) and (p.DisplayName .. " (@" .. p.Name .. ")") or p.Name
 			local row = new("TextButton", {
-				Size = UDim2.new(1, 0, 0, 24),
-				BackgroundColor3 = isPicked and M.Accent or M.SurfaceAlt,
-				AutoButtonColor = false,
-				Text = (isPicked and "▶ " or "") .. labelText,
+				Size = UDim2.new(1, 0, 0, 24), BackgroundColor3 = isPicked and M.Accent or M.SurfaceAlt,
+				AutoButtonColor = false, Text = (isPicked and "▶ " or "") .. labelText,
 				Font = isPicked and Enum.Font.GothamBold or Enum.Font.GothamMedium,
-				TextSize = 10,
-				TextColor3 = isPicked and M.TextOnAccent or M.Text,
-				TextXAlignment = Enum.TextXAlignment.Left,
-				LayoutOrder = idx,
-				Parent = playerScroll,
+				TextSize = 10, TextColor3 = isPicked and M.TextOnAccent or M.Text,
+				TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = idx, Parent = playerScroll,
 			})
 			corner(row, 5)
 			new("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6), Parent = row })
@@ -2010,15 +1853,7 @@ local function rebuildPlayerList()
 		end
 	end
 	if idx == 0 then
-		new("TextLabel", {
-			Size = UDim2.new(1, 0, 0, 24),
-			BackgroundTransparency = 1,
-			Text = "Других игроков нет",
-			Font = Enum.Font.Gotham,
-			TextSize = 10,
-			TextColor3 = M.TextMuted,
-			Parent = playerScroll,
-		})
+		new("TextLabel", { Size = UDim2.new(1, 0, 0, 24), BackgroundTransparency = 1, Text = "Других игроков нет", Font = Enum.Font.Gotham, TextSize = 10, TextColor3 = M.TextMuted, Parent = playerScroll })
 	end
 end
 
@@ -2028,17 +1863,13 @@ modeBtn.Activated:Connect(function()
 	if not Chams.enabled then toggles.Chams.Set(true) end
 	rebuildPlayerList()
 end)
-refreshPlayersBtn.Activated:Connect(function()
-	rebuildPlayerList()
-	refreshAllChams()
-end)
+refreshPlayersBtn.Activated:Connect(function() rebuildPlayerList(); refreshAllChams() end)
 rebuildPlayerList()
 
--- Вкладка "Мир и шейдеры" в горизонтальном виде + ползунок насыщенности карты
+-- Вкладка "Мир и шейдеры"
 local worldSplit = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 1, Parent = tabPages.World })
 local worldLeft = new("Frame", { Size = UDim2.new(0.5, -5, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Parent = worldSplit })
 new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = worldLeft })
-
 local worldRight = new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.new(0.5, -5, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Parent = worldSplit })
 new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = worldRight })
 
@@ -2104,10 +1935,7 @@ local function createSlider(parent, order, title, min, max, step, initial, suffi
 	return api
 end
 
-local satSlider = createSlider(tabPages.World, 2, "Насыщенность цветов на карте", Config.MapSaturation.Min, Config.MapSaturation.Max, Config.MapSaturation.Step, MapSat.percent, "%", function(v)
-	MapSat.SetPercent(v)
-	markDirty()
-end)
+local satSlider = createSlider(tabPages.World, 2, "Насыщенность цветов на карте", Config.MapSaturation.Min, Config.MapSaturation.Max, Config.MapSaturation.Step, MapSat.percent, "%", function(v) MapSat.SetPercent(v); markDirty() end)
 
 -- Вкладка "Атмосфера"
 local loadAtmo
@@ -2119,9 +1947,7 @@ do
 	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = right })
 
 	for _, f in ipairs(Features) do
-		if f.tab == "Atmo" then
-			createToggleCard(f.col == "R" and right or left, f.order, f)
-		end
+		if f.tab == "Atmo" then createToggleCard(f.col == "R" and right or left, f.order, f) end
 	end
 
 	local H = {}
@@ -2129,7 +1955,6 @@ do
 	local function f2(v) return string.format("%.2f", v / 100) end
 	local function fTime(v) v = v % 1440; return string.format("%02d:%02d", math.floor(v / 60), v % 60) end
 
-	-- Левая колонка
 	H.time = createSlider(left, 2, "Время", 0, 1440, 10, Atmo.time.v, "", function(v) Atmo.time.v = v; ensure("AtmoTime"); markDirty() end, fTime)
 	H.bi = createSlider(left, 11, "Блум: сила", 0, 300, 5, Atmo.bloom.i, "", function(v) Atmo.bloom.i = v; ensure("AtmoBloom"); Atmo.ApplyStatic("bloom"); markDirty() end, f2)
 	H.bs = createSlider(left, 12, "Блум: размер", 0, 56, 1, Atmo.bloom.size, "", function(v) Atmo.bloom.size = v; ensure("AtmoBloom"); Atmo.ApplyStatic("bloom"); markDirty() end)
@@ -2137,7 +1962,6 @@ do
 	H.ri = createSlider(left, 21, "Лучи: сила", 0, 100, 1, Atmo.rays.i, "%", function(v) Atmo.rays.i = v; ensure("AtmoRays"); Atmo.ApplyStatic("rays"); markDirty() end)
 	H.rs = createSlider(left, 22, "Лучи: разброс", 0, 100, 1, Atmo.rays.spread, "%", function(v) Atmo.rays.spread = v; ensure("AtmoRays"); Atmo.ApplyStatic("rays"); markDirty() end)
 
-	-- Правая колонка
 	H.fd = createSlider(right, 2, "Плотность тумана", 0, 100, 1, Atmo.fog.d, "%", function(v) Atmo.fog.d = v; ensure("AtmoFog"); markDirty() end)
 	H.fh = createSlider(right, 3, "Дымка неба", 0, 100, 1, Atmo.fog.haze, "%", function(v) Atmo.fog.haze = v; ensure("AtmoFog"); markDirty() end)
 
@@ -2189,13 +2013,10 @@ do
 	end
 end
 
--- Вкладка "Визуал": настройки партиклов (форма, движение, радуга, ползунки)
+-- Вкладка "Визуал": партиклы настройки
 local loadParticles
 do
-local partShapeMap = {
-	Star = { Label = "Звёзды" }, Heart = { Label = "Сердца" }, Diamond = { Label = "Ромбы" },
-	Circle = { Label = "Круги" }, Mix = { Label = "Микс" },
-}
+local partShapeMap = { Star = { Label = "Звёзды" }, Heart = { Label = "Сердца" }, Diamond = { Label = "Ромбы" }, Circle = { Label = "Круги" }, Mix = { Label = "Микс" } }
 local partShapeOrder = { "Star", "Heart", "Diamond", "Circle", "Mix" }
 local partMotionMap = { Rise = { Label = "Вверх" }, Fall = { Label = "Вниз" }, Swirl = { Label = "Вихрь" }, Float = { Label = "Парение" } }
 local partMotionOrder = { "Rise", "Fall", "Swirl", "Float" }
@@ -2212,13 +2033,9 @@ end
 local function partEnsureOn() if not Particles.enabled then toggles.Particles.Set(true) end end
 
 partLabel(partLeft, 1, "ПАРТИКЛЫ: ФОРМА")
-local partShapeUI = createPresetGrid(partLeft, 2, partShapeOrder, partShapeMap, 5, 26, function() return Particles.shape end, function(name)
-	Particles.SetShape(name); partEnsureOn(); markDirty()
-end)
+local partShapeUI = createPresetGrid(partLeft, 2, partShapeOrder, partShapeMap, 5, 26, function() return Particles.shape end, function(name) Particles.SetShape(name); partEnsureOn(); markDirty() end)
 partLabel(partLeft, 3, "ДВИЖЕНИЕ")
-local partMotionUI = createPresetGrid(partLeft, 4, partMotionOrder, partMotionMap, 4, 26, function() return Particles.motion end, function(name)
-	Particles.SetMotion(name); partEnsureOn(); markDirty()
-end)
+local partMotionUI = createPresetGrid(partLeft, 4, partMotionOrder, partMotionMap, 4, 26, function() return Particles.motion end, function(name) Particles.SetMotion(name); partEnsureOn(); markDirty() end)
 local rainbowBtn = new("TextButton", { Size = UDim2.new(1, 0, 0, 30), BackgroundColor3 = M.SurfaceAlt, AutoButtonColor = false, Text = "", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = M.Text, LayoutOrder = 5, Parent = partLeft })
 corner(rainbowBtn, 8)
 local function refreshRainbow()
@@ -2226,9 +2043,7 @@ local function refreshRainbow()
 	rainbowBtn.BackgroundColor3 = Particles.rainbow and M.Accent or M.SurfaceAlt
 	rainbowBtn.TextColor3 = Particles.rainbow and M.TextOnAccent or M.Text
 end
-rainbowBtn.Activated:Connect(function()
-	Particles.SetRainbow(not Particles.rainbow); refreshRainbow(); partEnsureOn(); markDirty()
-end)
+rainbowBtn.Activated:Connect(function() Particles.SetRainbow(not Particles.rainbow); refreshRainbow(); partEnsureOn(); markDirty() end)
 new("TextLabel", { Size = UDim2.new(1, 0, 0, 28), BackgroundTransparency = 1, Text = "Цвет партиклов меняется в колор-пикере (кнопка «Партиклы» над спектром)", Font = Enum.Font.Gotham, TextSize = 10, TextColor3 = M.TextMuted, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, LayoutOrder = 6, Parent = partLeft })
 
 local partDistSlider = createSlider(partRight, 1, "Дистанция спавна", 5, 100, 1, Particles.distance, " ст", function(v) Particles.SetDistance(v); markDirty() end)
@@ -2259,13 +2074,12 @@ function loadParticles(d)
 	if Particles.enabled then Particles.Rebuild() end
 	syncParticlesUI()
 end
-end -- do (Particles UI)
+end
 
--- Вкладка "Разное" в горизонтальном виде
+-- Вкладка "Разное"
 local miscSplit = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, LayoutOrder = 1, Parent = tabPages.Misc })
 local miscLeft = new("Frame", { Size = UDim2.new(0.55, -5, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Parent = miscSplit })
 new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = miscLeft })
-
 local miscRight = new("Frame", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.new(0.45, -5, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Parent = miscSplit })
 new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = miscRight })
 
@@ -2283,7 +2097,7 @@ local fovSlider = createSlider(miscLeft, 2, "Угол обзора (FOV)", Confi
 	markDirty()
 end)
 
--- Вкладка "Настройки": цвет интерфейса
+-- Вкладка "Настройки"
 local Theme = { h = 0.1309, s = 0.8824 }
 local function near(a, b) return math.abs(a.R - b.R) < 0.004 and math.abs(a.G - b.G) < 0.004 and math.abs(a.B - b.B) < 0.004 end
 local function applyTheme(h, s)
@@ -2300,18 +2114,10 @@ local function applyTheme(h, s)
 	for _, inst in ipairs(gui:GetDescendants()) do
 		if inst ~= colorPreview and not inst:GetAttribute("NoTheme") then
 			pcall(function()
-				if inst:IsA("GuiObject") then
-					local c = swap(inst.BackgroundColor3); if c then inst.BackgroundColor3 = c end
-				end
-				if inst:IsA("TextLabel") or inst:IsA("TextButton") or inst:IsA("TextBox") then
-					local c = swap(inst.TextColor3); if c then inst.TextColor3 = c end
-				end
-				if inst:IsA("ScrollingFrame") then
-					local c = swap(inst.ScrollBarImageColor3); if c then inst.ScrollBarImageColor3 = c end
-				end
-				if inst:IsA("UIStroke") then
-					local c = swap(inst.Color); if c then inst.Color = c end
-				end
+				if inst:IsA("GuiObject") then local c = swap(inst.BackgroundColor3); if c then inst.BackgroundColor3 = c end end
+				if inst:IsA("TextLabel") or inst:IsA("TextButton") or inst:IsA("TextBox") then local c = swap(inst.TextColor3); if c then inst.TextColor3 = c end end
+				if inst:IsA("ScrollingFrame") then local c = swap(inst.ScrollBarImageColor3); if c then inst.ScrollBarImageColor3 = c end end
+				if inst:IsA("UIStroke") then local c = swap(inst.Color); if c then inst.Color = c end end
 			end)
 		end
 	end
@@ -2328,15 +2134,9 @@ new("UIGridLayout", { CellSize = UDim2.fromOffset(78, 30), CellPadding = UDim2.f
 
 local hueSlider, satThemeSlider
 local swatches = {
-	{ "Жёлтый",  255, 210, 30 },
-	{ "Красный", 255, 70, 80 },
-	{ "Оранжевый", 255, 140, 30 },
-	{ "Зелёный", 70, 230, 120 },
-	{ "Мята",    120, 255, 215 },
-	{ "Голубой", 60, 200, 255 },
-	{ "Синий",   100, 130, 255 },
-	{ "Фиолет",  175, 95, 255 },
-	{ "Розовый", 255, 95, 185 },
+	{ "Жёлтый", 255, 210, 30 }, { "Красный", 255, 70, 80 }, { "Оранжевый", 255, 140, 30 },
+	{ "Зелёный", 70, 230, 120 }, { "Мята", 120, 255, 215 }, { "Голубой", 60, 200, 255 },
+	{ "Синий", 100, 130, 255 }, { "Фиолет", 175, 95, 255 }, { "Розовый", 255, 95, 185 },
 }
 for i, sw in ipairs(swatches) do
 	local h, sat = Color3.fromRGB(sw[2], sw[3], sw[4]):ToHSV()
@@ -2350,12 +2150,8 @@ for i, sw in ipairs(swatches) do
 	end)
 end
 
-hueSlider = createSlider(tabPages.Settings, 2, "Оттенок", 0, 360, 1, math.floor(Theme.h * 360 + 0.5), "°", function(v)
-	applyTheme(v / 360, Theme.s); markDirty()
-end)
-satThemeSlider = createSlider(tabPages.Settings, 3, "Насыщенность цвета", 30, 100, 1, math.floor(Theme.s * 100 + 0.5), "%", function(v)
-	applyTheme(Theme.h, v / 100); markDirty()
-end)
+hueSlider = createSlider(tabPages.Settings, 2, "Оттенок", 0, 360, 1, math.floor(Theme.h * 360 + 0.5), "°", function(v) applyTheme(v / 360, Theme.s); markDirty() end)
+satThemeSlider = createSlider(tabPages.Settings, 3, "Насыщенность цвета", 30, 100, 1, math.floor(Theme.s * 100 + 0.5), "%", function(v) applyTheme(Theme.h, v / 100); markDirty() end)
 
 switchTab("Visual")
 
@@ -2428,33 +2224,12 @@ local function resetAll(instant)
 end
 
 local bottomRow = new("Frame", { Size = UDim2.new(1, 0, 0, 32), BackgroundTransparency = 1, LayoutOrder = 90, Parent = body })
-local resetBtn = new("TextButton", {
-	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, 0, 0, 0),
-	Size = UDim2.fromOffset(140, 32),
-	BackgroundColor3 = M.SurfaceAlt,
-	AutoButtonColor = false,
-	Text = "Сбросить всё",
-	Font = Enum.Font.GothamBold,
-	TextSize = 11,
-	TextColor3 = M.Accent,
-	Parent = bottomRow,
-})
+local resetBtn = new("TextButton", { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.fromOffset(140, 32), BackgroundColor3 = M.SurfaceAlt, AutoButtonColor = false, Text = "Сбросить всё", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = M.Accent, Parent = bottomRow })
 corner(resetBtn, 8)
 new("UIStroke", { Color = M.AccentDim, Thickness = 1, Parent = resetBtn })
 resetBtn.Activated:Connect(function() resetAll(false); markDirty() end)
 
-local statusLabel = new("TextLabel", {
-	Position = UDim2.fromOffset(4, 0),
-	Size = UDim2.new(1, -152, 1, 0),
-	BackgroundTransparency = 1,
-	Text = "Автосохранение: подключение…",
-	Font = Enum.Font.Gotham,
-	TextSize = 11,
-	TextColor3 = M.TextMuted,
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Parent = bottomRow,
-})
+local statusLabel = new("TextLabel", { Position = UDim2.fromOffset(4, 0), Size = UDim2.new(1, -152, 1, 0), BackgroundTransparency = 1, Text = "Автосохранение: подключение…", Font = Enum.Font.Gotham, TextSize = 11, TextColor3 = M.TextMuted, TextXAlignment = Enum.TextXAlignment.Left, Parent = bottomRow })
 
 local menuVisible = true
 local function setMenuVisible(v)
@@ -2475,10 +2250,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		return
 	end
 	if processed then return end
-	if input.KeyCode == Config.MenuKey then
-		setMenuVisible(not menuVisible)
-	elseif AntiLag.bindKey and input.KeyCode == AntiLag.bindKey then
-		toggles.AntiLag.Set(not toggles.AntiLag.Get())
+	if input.KeyCode == Config.MenuKey then setMenuVisible(not menuVisible)
+	elseif AntiLag.bindKey and input.KeyCode == AntiLag.bindKey then toggles.AntiLag.Set(not toggles.AntiLag.Get())
 	elseif input.KeyCode == Config.Zoom.Key and Zoom.enabled then
 		if Config.Zoom.HoldMode then Zoom.SetActive(true) else Zoom.SetActive(not Zoom.active) end
 	end
@@ -2488,7 +2261,7 @@ UserInputService.InputEnded:Connect(function(input)
 	if input.KeyCode == Config.Zoom.Key and Config.Zoom.HoldMode and Zoom.active then Zoom.SetActive(false) end
 end)
 
--- Водяной знак: ник + пинг + FPS (сверху по центру)
+-- Водяной знак
 do
 	local Stats = game:GetService("Stats")
 	local wm = new("Frame", {
@@ -2506,7 +2279,7 @@ do
 	})
 	local frames, acc = 0, 0
 	local conn
-	conn = RunService.RenderStepped:Connect(function(dt)
+	conn = RunService.Heartbeat:Connect(function(dt)
 		frames += 1; acc += dt
 		if acc < 0.5 then return end
 		local fps = math.floor(frames / acc + 0.5)
